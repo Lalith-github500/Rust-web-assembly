@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MNIST Digit Classifier</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d0d12;
+      color: #eeeeee;
+      font-family: sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 2rem;
+    }
+
+    h1 { font-size: 1.8rem; font-weight: 700; }
+    .sub { color: #777; font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+    .demo {
+      display: flex;
+      gap: 4rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .canvas-label {
+      color: #999;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    canvas {
+      background: white;
+      border-radius: 8px;
+      cursor: crosshair;
+      touch-action: none;
+      display: block;
+    }
+    .clear-btn {
+      background: #f97316;
+      color: white;
+      border: none;
+      padding: 10px 48px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+    .clear-btn:hover { background: #ea6c0a; }
+    #status { font-size: 0.78rem; color: #666; }
+
+    .right { min-width: 280px; }
+    .chart-title {
+      color: #999;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .bar-digit { width: 14px; font-size: 0.8rem; color: #777; text-align: right; }
+    .bar-track {
+      flex: 1;
+      background: #1e1e2e;
+      border-radius: 4px;
+      height: 22px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: #f97316;
+      border-radius: 4px;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .bar-pct {
+      width: 46px;
+      font-size: 0.75rem;
+      color: #888;
+      font-family: monospace;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>MNIST Inference Demo</h1>
+  <p class="sub">Draw a digit · Rust CNN · Runs in WebAssembly</p>
+
+  <div class="demo">
+    <div class="left">
+      <span class="canvas-label">Draw a digit here</span>
+      <canvas id="draw" width="220" height="220"></canvas>
+      <button class="clear-btn" onclick="clearCanvas()">Clear</button>
+      <span id="status">Loading model…</span>
+    </div>
+
+    <div class="right">
+      <div class="chart-title">Probability result</div>
+      <div id="chart"></div>
+    </div>
+  </div>
+
+  <script type="module" src="index.js"></script>
+</body>
+</html>

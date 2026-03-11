@@ -1,0 +1,31 @@
+[package]
+name = "mnist_burn"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "mnist_burn"
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[[bin]]
+name = "train"
+path = "src/main.rs"
+required-features = ["training"]
+
+[features]
+training = []
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+burn = { version = "0.14", default-features = false, features = ["ndarray"] }
+wasm-bindgen = "0.2"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+burn = { version = "0.14", default-features = false, features = ["train", "ndarray", "vision", "autodiff"] }
+burn-dataset = { version = "0.14", features = ["vision"] }
+wasm-bindgen = "0.2"
+image = { version = "0.24", features = ["jpeg", "png"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
